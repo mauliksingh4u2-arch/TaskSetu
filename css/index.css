@@ -1,0 +1,78 @@
+body {
+    font-family: 'Poppins', sans-serif;
+    background: linear-gradient(135deg, #6c5ce7, #0984e3);
+    height: 100vh;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+  }
+
+  .login-container {
+    background: white;
+    padding: 2.5rem;
+    border-radius: 25px;
+    box-shadow: 0 10px 25px rgba(0,0,0,0.2);
+    width: 340px;
+    text-align: center;
+  }
+
+  .app-title {
+    font-size: 2rem;
+    font-weight: bold;
+    color: #6c5ce7;
+    margin-bottom: 0.3rem;
+  }
+
+  .tagline {
+    font-size: 0.9rem;
+    color: #636e72;
+    margin-bottom: 1.5rem;
+  }
+
+  input {
+    width: 100%;
+    padding: 12px;
+    margin: 8px 0;
+    border-radius: 10px;
+    border: 1px solid #ccc;
+    font-size: 15px;
+  }
+
+  button {
+    width: 100%;
+    padding: 10px;
+    margin-top: 15px;
+    border: none;
+    background-color: #6c5ce7;
+    color: white;
+    font-size: 16px;
+    border-radius: 10px;
+    cursor: pointer;
+    transition: 0.3s;
+  }
+
+  button:hover {
+    background-color: #a29bfe;
+  }
+ /* Back Button */
+    .back-btn {
+      display: inline-block;
+      margin: 20px;
+      padding: 10px 18px;
+      background-color: #0077e6;   /* Same blue shade as header */
+      color: white;
+      text-decoration: none;
+      font-size: 16px;
+      font-weight: 600;
+      border-radius: 8px;
+      transition: 0.3s ease;
+    }
+
+    .back-btn:hover {
+      background-color: #005bb5;   /* Darker hover */
+    }
+  .message {
+    text-align: center;
+    margin-top: 15px;
+    font-weight: bold;
+  }

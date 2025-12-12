@@ -1,0 +1,162 @@
+main {
+      display: flex;
+      justify-content: center;
+      align-items: flex-start;
+      gap: 40px;
+      margin: 40px auto;
+      max-width: 1100px;
+      flex-wrap: wrap;
+    }
+
+    /* LEFT CARD */
+    .profile-card {
+      background: white;
+      border-radius: 12px;
+      box-shadow: 0 4px 10px rgba(0, 0, 0, 0.08);
+      width: 300px;
+      padding: 25px;
+      text-align: center;
+    }
+
+    .profile-card img {
+      width: 80px;
+      height: 80px;
+      border-radius: 50%;
+      margin-bottom: 15px;
+    }
+
+    .profile-card h2 {
+      margin: 0;
+      font-size: 20px;
+      color: #333;
+    }
+
+    .profile-card p {
+      color: #777;
+      margin: 5px 0;
+    }
+
+    .verified {
+      font-size: 14px;
+      color: gray;
+      background: #f1f1f1;
+      padding: 4px 10px;
+      border-radius: 12px;
+      display: inline-block;
+      margin: 10px 0;
+    }
+
+    .rating {
+      color: #ffb400;
+      font-weight: bold;
+      margin: 8px 0;
+    }
+
+    .credits {
+      color: #6c63ff;
+      font-weight: bold;
+      margin-top: 10px;
+    }
+
+    /* RIGHT SECTION */
+    .profile-info {
+      background: white;
+      border-radius: 12px;
+      box-shadow: 0 4px 10px rgba(0, 0, 0, 0.08);
+      padding: 25px 30px;
+      width: 500px;
+    }
+
+    .profile-info h3 {
+      margin-top: 0;
+      color: #222;
+    }
+
+    .profile-info label {
+      display: block;
+      font-size: 14px;
+      color: #444;
+      margin: 10px 0 5px;
+    }
+
+    .profile-info input,
+    .profile-info select,
+    .profile-info textarea {
+      width: 100%;
+      padding: 10px;
+      border: 1px solid #ddd;
+      border-radius: 8px;
+      font-size: 15px;
+      margin-bottom: 10px;
+      resize: none;
+    }
+
+    .profile-info textarea {
+      height: 70px;
+    }
+
+    .skill-section {
+      margin-top: 15px;
+    }
+
+    .skill-section input {
+      width: calc(100% - 40px);
+      display: inline-block;
+    }
+
+    .skill-section button {
+      width: 35px;
+      height: 35px;
+      background: #6c63ff;
+      color: white;
+      border: none;
+      border-radius: 8px;
+      cursor: pointer;
+      font-size: 18px;
+      vertical-align: middle;
+    }
+
+    .profile-info .empty {
+      color: #777;
+      font-style: italic;
+      margin-top: 5px;
+    }
+
+    .btn-group {
+      text-align: right;
+      margin-top: 15px;
+    }
+
+    .btn {
+      padding: 10px 20px;
+      border-radius: 8px;
+      border: none;
+      cursor: pointer;
+      font-size: 15px;
+      margin-left: 10px;
+    }
+
+    .btn.cancel {
+      background: #ddd;
+    }
+ /* Back Button */
+    .back-btn {
+      display: inline-block;
+      margin: 20px;
+      padding: 10px 18px;
+      background-color: #0077e6;   /* Same blue shade as header */
+      color: white;
+      text-decoration: none;
+      font-size: 16px;
+      font-weight: 600;
+      border-radius: 8px;
+      transition: 0.3s ease;
+    }
+
+    .back-btn:hover {
+      background-color: #005bb5;   /* Darker hover */
+    }
+    .btn.save {
+      background: linear-gradient(135deg, #6c63ff, #4b6cb7);
+      color: white;
+    }

@@ -1,0 +1,221 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+<title>Browse Tasks - TaskSetu</title>
+<link rel="stylesheet" href="css/browse.css" />
+</head>
+<body>
+
+<header>
+  <h1>Browse Jobs</h1>
+  <p>Discover cash jobs and skill exchange opportunities</p>
+</header>
+
+<!-- Filter Section -->
+<section class="filters">
+  <div class="filter-header">
+    <i class="fas fa-filter"></i>
+    <h2>Filters</h2>
+  </div>
+
+  <div class="filter-controls">
+    <input type="text" id="searchBox" placeholder="🔍 Search jobs..." />
+
+    <select id="typeFilter">
+      <option value="">All Types</option>
+      <option value="Cash">Cash</option>
+      <option value="Credit">Credit</option>
+    </select>
+
+    <select id="categoryFilter">
+      <option value="">All Categories</option>
+      <option value="Shopping">Shopping</option>
+      <option value="Cleaning">Cleaning</option>
+      <option value="Tutoring">Tutoring</option>
+      <option value="Repair">Repair</option>
+      <option value="Pet Care">Pet Care</option>
+    </select>
+
+    <input type="text" id="locationFilter" placeholder="📍 Location" />
+
+    <select id="urgencyFilter">
+      <option value="">All Urgency</option>
+      <option value="high">High</option>
+      <option value="medium">Medium</option>
+      <option value="low">Low</option>
+    </select>
+
+    <span id="jobCount" class="job-count"><div id="task-counter"></div></span>
+  </div>
+</section>
+
+
+<section class="content">
+  <div id="task-list"></div>
+</section>
+
+<footer>
+  <a href="main.html" class="back-btn">← Back</a>
+  <p>© 2025 Maulik | Made with precision in VS Code</p>
+</footer>
+
+<script>
+  // ----------------------------------------------------------------
+  // Data
+  // ----------------------------------------------------------------
+  const demoTasks = [
+    { id:101, title:'Grocery pickup', category:'Shopping', location:'Sector 12', reward:'150', status:'open', type:'Credit', imp:"high", summary:"I need someone to pick up groceries for me. Looking for someone punctual and organized."},
+    { id:102, title:'Clean balcony', category:'Cleaning', location:'Near Park', reward:'100', status:'open', type:'Credit', imp:'high', summary:"I need someone to clean my balcony. Looking for a detail-oriented and thorough person." },
+    { id:103, title:'Math tutoring (Class 10)', category:'Tutoring', location:'Home/Online', reward:'Rs250', status:'open', type:'Cash', imp:'medium', summary:"I need a tutor for Class 10 math. Looking for someone patient and good at explaining concepts clearly." },
+    { id:104, title:'Fix table leg', category:'Repair', location:'Market Road', reward:'Rs200', status:'open', type:'Cash', imp:'medium', summary:"I need help fixing a wobbly table leg. Looking for someone handy and reliable." },
+    { id:105, title:'Dog walking', category:'Pet Care', location:'Sector 5', reward:'Rs120', status:'open', type:'Cash', imp:'low', summary:"I need someone to walk my dog regularly. Looking for a caring and responsible person who loves animals." }
+  ];
+
+  // ----------------------------------------------------------------
+  // Utility: style all relevant span tags (type, importance, demo label etc)
+  // Call this after any re-render
+  // ----------------------------------------------------------------
+  function styleSpans(root = document) {
+    // target only spans that are not structural (demo-label already styled by CSS but we won't override it)
+    const spans = root.querySelectorAll('span');
+    spans.forEach(span => {
+      const text = span.textContent.toLowerCase().trim();
+
+      // default consistency for badges
+      span.style.padding = "3px 6px";
+      span.style.borderRadius = "12px";
+      span.style.fontSize = "12px";
+      span.style.fontWeight = "600";
+      span.style.marginLeft = "6px";
+      span.style.display = "inline-block";
+      span.style.lineHeight = "1";
+
+      // avoid overriding the demo-label visual too aggressively
+      if (span.classList.contains('demo-label')) {
+        // keep CSS defined demo-label as-is (but ensure margins)
+        span.style.marginLeft = "8px";
+        return;
+      }
+
+      // TYPE tags
+      if (text.includes("credit")) {
+        span.style.backgroundColor = "#edbcff"; // light purple
+        span.style.color = "#aa00ff";
+      } else if (text.includes("cash") || text === 'rs' || text.startsWith('rs')) {
+        span.style.backgroundColor = "#d0f5e3"; // light green
+        span.style.color = "#0b8f63";
+      } else {
+        // clear any previous coloring for other spans (so not every span becomes colored)
+        span.style.backgroundColor = "transparent";
+        span.style.color = "inherit";
+      }
+
+      // IMPORTANCE tags (override or layer with type)
+      if (text === "low") {
+        span.style.backgroundColor = "#d0f5e3";
+        span.style.color = "#0b8f63";
+      } else if (text === "medium") {
+        span.style.backgroundColor = "#ffffb6";
+        span.style.color = "#cc9900";
+      } else if (text === "high") {
+        span.style.backgroundColor = "#ffb6b6";
+        span.style.color = "red";
+      }
+    });
+  }
+
+  // ----------------------------------------------------------------
+  // Render function
+  // ----------------------------------------------------------------
+  function renderTaskList(containerSelector){
+    const container = document.querySelector(containerSelector);
+    container.innerHTML = '';
+
+    const remainingTasks = demoTasks.filter(t => t.status !== 'accepted');
+
+    const counterEl = document.getElementById('task-counter');
+    counterEl.textContent = `Tasks remaining: ${remainingTasks.length}`;
+
+    if(remainingTasks.length === 0){
+      container.innerHTML = '<div class="card">No tasks left.</div>';
+      return;
+    }
+
+    remainingTasks.forEach(t => {
+      const card = document.createElement('div');
+      card.className = 'card';
+      card.setAttribute('data-id', t.id);
+
+      // Build the inner HTML with spans for type & importance
+      card.innerHTML = `
+          <div style="flex:1"> 
+            <div style="font-weight:700"> 
+              ${t.title} 
+              <span class="demo-label">Demo</span> 
+              <span class="type-badge">${t.type}</span> 
+              <span class="imp-badge">${t.imp}</span> 
+              </div>
+          <div style="font-size:15px; color:#666; margin-top:8px;">${escapeHtml(t.summary)}</div>
+          <div style="font-size:13px; color:#666; margin-top:8px;">${escapeHtml(t.category)} • 📍 ${escapeHtml(t.location)}</div>
+        </div>
+        <div style="text-align:right; min-width:110px;">
+          <div style="font-weight:800; margin-bottom:8px;">${escapeHtml(t.reward)}</div>
+          <div>
+            <button class="accept-btn" aria-label="Accept ${escapeHtml(t.title)}">Accept</button>
+          </div>
+        </div>
+      `;
+
+      // Accept button behaviour
+      const btn = card.querySelector('.accept-btn');
+      btn.addEventListener('click', ()=>{
+        t.status = 'accepted';
+        card.classList.add('fade-out');
+        card.addEventListener('transitionend', ()=>{
+          card.remove();
+          renderTaskList(containerSelector);
+        }, { once: true });
+        // small confirmation
+        alert('Task accepted! (Demo task)');
+      });
+
+      container.appendChild(card);
+
+      // Optionally: small staggered animation (not required)
+      requestAnimationFrame(() => {
+        card.style.opacity = 1;
+      });
+    });
+
+    // Style the newly added span badges
+    styleSpans(container);
+  }
+
+  // ----------------------------------------------------------------
+  // HTML-escape helper to prevent accidental injection when building innerHTML
+  // ----------------------------------------------------------------
+  function escapeHtml(str) {
+    if (typeof str !== 'string') return str;
+    return str
+      .replace(/&/g, "&amp;")
+      .replace(/</g, "&lt;")
+      .replace(/>/g, "&gt;")
+      .replace(/"/g, "&quot;")
+      .replace(/'/g, "&#039;");
+  }
+
+  // ----------------------------------------------------------------
+  // Init on DOM load
+  // ----------------------------------------------------------------
+  document.addEventListener("DOMContentLoaded", () => {
+    renderTaskList('#task-list');
+  });
+
+  // Expose renderTaskList for debugging in console if needed
+  window.renderTaskList = renderTaskList;
+</script>
+
+</body>
+</html>

@@ -1,0 +1,48 @@
+{
+  "bot_knowledge": [
+    {
+      "keywords": ["hello", "hi", "hii", "hey"],
+      "reply": "Hello! 👋 How can I assist you with TaskSetu today?"
+    },
+    {
+      "keywords": ["bye", "goodbye"],
+      "reply": "Goodbye! 👋 Feel free to return anytime."
+    },
+    {
+      "keywords": ["what is tasksetu", "tasksetu kya", "explain tasksetu"],
+      "reply": "TaskSetu is a community-driven platform that connects people who need help with those willing to offer support, using a fair credit-based system."
+    },
+    {
+      "keywords": ["credit", "task credit"],
+      "reply": "Task Credits are the in-app currency. 1 credit = 1 hour of work."
+    },
+    {
+      "keywords": ["feature", "features", "what can tasksetu do"],
+      "reply": "TaskSetu offers task posting, helper search, chat, verification, fraud detection, and more."
+    },
+    {
+      "keywords": ["mission", "goal"],
+      "reply": "TaskSetu’s mission is to support local communities, create jobs, and improve digital safety."
+    },
+    {
+      "keywords": ["disability", "pwd", "divyang"],
+      "reply": "TaskSetu provides special verification for Persons with Disabilities."
+    },
+    {
+      "keywords": ["safety", "fraud"],
+      "reply": "TaskSetu includes fraud detection, user verification, task evidence uploads, and secure communication."
+    },
+    {
+      "keywords": ["earn", "earning", "work", "income"],
+      "reply": "You can earn by completing tasks posted by people nearby."
+    },
+    {
+      "keywords": ["creator", "owner", "founder"],
+      "reply": "TaskSetu is created by Maulik Singh Chauhan."
+    },
+    {
+      "keywords": ["technology", "tech", "built"],
+      "reply": "TaskSetu is developed using HTML, CSS, JavaScript, and JSON with real-time updates."
+    }
+  ]
+}

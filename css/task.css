@@ -1,0 +1,204 @@
+/* --------------------
+    GLOBAL & LAYOUT
+-------------------- */
+body {
+    font-family: 'Segoe UI', Arial, sans-serif;
+    margin: 0;
+    /* Use the gradient from your original code */
+    background: linear-gradient(120deg, #e3f2fd, #f3e5f5); 
+    color: #333;
+    line-height: 1.6;
+    min-height: 100vh;
+}
+
+.dashboard-container {
+    max-width: 900px;
+    margin: 40px auto;
+    background: #fff;
+    border-radius: 12px;
+    box-shadow: 0 8px 25px rgba(0, 0, 0, 0.1);
+    overflow: hidden; /* Contains the border-radius */
+}
+
+/* --------------------
+    TAB NAVIGATION
+-------------------- */
+.tab-navigation {
+    display: flex;
+    justify-content: space-around;
+    border-bottom: 1px solid #ddd;
+    background-color: #fff;
+}
+
+.tab-button {
+    flex: 1;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 18px 0;
+    cursor: pointer;
+    font-size: 14px;
+    font-weight: 600;
+    color: #888;
+    transition: all 0.3s ease;
+    border-bottom: 3px solid transparent;
+}
+
+.tab-button:hover:not(.active) {
+    background-color: #f8f8f8;
+}
+
+.tab-button.active {
+    color: #0078d7; /* Active link color */
+    border-bottom: 3px solid #0078d7;
+    background-color: #fcfcfc;
+}
+
+.tab-button .material-icons {
+    font-size: 18px;
+    margin-right: 6px;
+}
+
+/* --------------------
+    TAB CONTENT
+-------------------- */
+.tab-content {
+    padding: 30px;
+}
+
+.tab-pane {
+    display: none; /* Hide all content panes by default */
+    animation: fadeIn 0.5s ease-out;
+}
+
+.tab-pane.active {
+    display: block; /* Show the active pane */
+}
+
+/* Empty State / No Data Content */
+.empty-state {
+    text-align: center;
+    padding: 50px 20px;
+    color: #666;
+}
+
+.empty-state .material-icons {
+    font-size: 64px;
+    color: #ccc;
+    margin-bottom: 20px;
+}
+
+.empty-state h3 {
+    margin: 0;
+    font-size: 20px;
+    font-weight: 600;
+    color: #555;
+}
+
+.empty-state p {
+    margin-top: 5px;
+    font-size: 14px;
+    color: #888;
+}
+
+/* My Applications Card */
+.application-card {
+    background: #fff;
+    border: 1px solid #e0e0e0;
+    border-radius: 8px;
+    padding: 15px 20px;
+    box-shadow: 0 2px 8px rgba(0, 0, 0, 0.05);
+}
+
+.application-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-start;
+    margin-bottom: 15px;
+}
+
+.application-title {
+    font-size: 18px;
+    font-weight: 700;
+    color: #333;
+}
+
+.application-date {
+    font-size: 12px;
+    color: #888;
+}
+
+.status-tag {
+    display: inline-block;
+    background-color: #fff3cd; /* Yellow for pending */
+    color: #856404;
+    padding: 4px 10px;
+    border-radius: 4px;
+    font-size: 12px;
+    font-weight: 600;
+    margin-top: 8px;
+}
+
+.message-box {
+    margin-top: 15px;
+    padding: 10px;
+    border-left: 4px solid #0078d7;
+    background-color: #f7f7ff;
+}
+
+.message-box p {
+    margin: 0;
+    font-style: italic;
+    color: #555;
+    font-size: 14px;
+}
+
+/* --------------------
+    ANIMATION
+-------------------- */
+@keyframes fadeIn {
+    from { opacity: 0; transform: translateY(10px); }
+    to { opacity: 1; transform: translateY(0); }
+}
+
+@keyframes spin {
+    0% { transform: rotate(0deg); }
+    100% { transform: rotate(360deg); }
+}
+
+/* Mobile adjustments */
+@media (max-width: 600px) {
+    .dashboard-container {
+        margin: 0;
+        border-radius: 0;
+    }
+    .tab-button {
+        font-size: 12px;
+    }
+    .tab-button .material-icons {
+        margin-right: 0;
+    }
+    .tab-navigation {
+        overflow-x: auto;
+        white-space: nowrap;
+        justify-content: flex-start;
+    }
+
+}
+ /* Back Button */
+    .back-btn {
+      display: inline-block;
+      margin: 20px;
+      padding: 10px 18px;
+      background-color: #0077e6;   /* Same blue shade as header */
+      color: white;
+      text-decoration: none;
+      font-size: 16px;
+      font-weight: 600;
+      border-radius: 8px;
+      transition: 0.3s ease;
+    }
+
+    .back-btn:hover {
+      background-color: #005bb5;   /* Darker hover */
+    }

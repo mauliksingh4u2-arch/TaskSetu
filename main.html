@@ -1,0 +1,429 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>TaskSetu (Prototype)</title>
+  <link rel="stylesheet" href="css/style.css" />
+<style>
+/* Floating Chat Icon */
+#chatIcon {
+  position: fixed;
+  bottom: 25px;
+  right: 25px;
+  width: 65px;
+  height: 65px;
+  background: #007bff;
+  color: white;
+  font-size: 30px;
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  box-shadow: 0 4px 12px rgba(0,0,0,0.3);
+  transition: 0.3s ease;
+}
+#micIcon {
+  position: fixed;
+  bottom: 25px;
+  left: 25px;     /* Changed from right → left */
+  width: 65px;
+  height: 65px;
+  background: #007bff;
+  color: white;
+  font-size: 30px;
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  box-shadow: 0 4px 12px rgba(0,0,0,0.3);
+  transition: 0.3s ease;
+}
+
+
+#chatIcon:hover {
+  transform: scale(1.1);
+}
+
+/* Chatbot Window */
+#chatbotBox {
+  position: fixed;
+  bottom: 100px;
+  right: 25px;
+  width: 330px;
+  height: 420px;
+  background: white;
+  border-radius: 12px;
+  box-shadow: 0 4px 15px rgba(0,0,0,0.25);
+  display: flex;
+  flex-direction: column;
+  overflow: hidden;
+  transform: scale(0);
+  opacity: 0;
+  transition: 0.3s ease-in-out;
+}
+
+#chatbotBox.show {
+  transform: scale(1);
+  opacity: 1;
+}
+
+/* Chat Header */
+#chatbotHeader {
+  background: #007bff;
+  color: white;
+  padding: 10px;
+  text-align: center;
+  font-weight: bold;
+  position: relative;
+}
+
+#closeChat {
+  position: absolute;
+  right: 10px;
+  top: 5px;
+  cursor: pointer;
+  font-size: 18px;
+}
+.hidden {
+  display: none;
+}
+
+/* Message Box */
+#chatbotMessages {
+  flex: 1;
+  padding: 10px;
+  overflow-y: auto;
+}
+
+/* Messages */
+.user {
+  text-align: right;
+  margin: 8px;
+  padding: 8px;
+  background: #d1e7ff;
+  border-radius: 6px;
+}
+
+.bot {
+  text-align: left;
+  margin: 8px;
+  padding: 8px;
+  background: #eeeeee;
+  border-radius: 6px;
+}
+
+/* Typing Indicator */
+#typingIndicator {
+  padding: 5px 10px;
+  font-size: 13px;
+  color: gray;
+}
+
+/* Input Area */
+#chatbotInput {
+  display: flex;
+  padding: 10px;
+  border-top: 1px solid #ccc;
+}
+
+#chatInput {
+  flex: 1;
+  padding: 8px;
+  border: 1px solid #aaa;
+  border-radius: 6px;
+}
+.mic {
+  background: #6c63ff;
+  color: white;
+  border: none;
+  padding: 8px 12px;
+  border-radius: 50%;
+  cursor: pointer;
+  font-size: 18px;
+  margin-left: 5px;
+}
+
+button {
+  margin-left: 10px;
+  padding: 8px 10px;
+  background: #007bff;
+  color: white;
+  border: none;
+  border-radius: 6px;
+  cursor: pointer;
+}
+
+</style>
+</head>
+
+<body>
+  <header>
+    <h1>Welcome to TaskSetu - Prototype</h1>
+    <p>Find paid work or exchange skills with your community</p>
+  </header>
+  
+  <section class="profile">
+    <div class="profile-pic">
+      <img src="img/profile final.jpg" alt="Profile Photo" />
+    </div>
+
+    <div class="intro">
+      <h2 id="typingText">Welcome, Maulik Singh Chauhan</h2>
+      <p><strong>Name:</strong> Maulik</p>
+      <p><strong>Class:</strong> D</p>
+      <p><strong>Total Jobs Done:</strong> 0</p>
+      <p><strong>Overall Rating:</strong> 0.0</p>
+      <button id="Profile">See Profile Info</button>
+    </div>
+  </section>
+
+  <section class="social">
+    <h2>Find or offer small tasks in your neighbourhood.</h2>
+    <div class="links">
+      <a href="browse.html">Browse Tasks</a>
+      <a href="post.html">Post a Task</a>
+      <a href="task.html">My Tasks</a>
+      <a href="wallet.html">Wallet</a>
+      <a href="about.html">About</a>
+    </div>
+  </section>
+
+  <!-- 📊 Dashboard Section -->
+  <section class="dashboard">
+    <div class="card total-jobs">
+      <h3>Total Jobs</h3>
+      <div class="icon">🧳</div>
+      <p>6</p>
+    </div>
+    <div class="card credit-jobs">
+      <h3>Credit Jobs</h3>
+      <div class="icon">⏰</div>
+      <p>3</p>
+    </div>
+    <div class="card cash-jobs">
+      <h3>Cash Jobs</h3>
+      <div class="icon">💵</div>
+      <p>3</p>
+    </div>
+    <div class="card completed">
+      <h3>Completed</h3>
+      <div class="icon">📈</div>
+      <p>0</p>
+    </div>
+  </section>
+
+<div id="chatIcon">💬</div>
+<div id="micIcon">🎤</div>
+
+<!-- Chatbot Box -->
+<div id="chatbotBox" class="hidden">
+  <div id="chatbotHeader">
+    TaskSetu Assistant
+    <span id="closeChat">✖</span>
+  </div>
+
+  <div id="chatbotMessages"></div>
+
+  <div id="typingIndicator" class="hidden">🤖 TaskSetu bot is typing...</div>
+
+
+  <div id="chatbotInput">
+    <input type="text" id="chatInput" placeholder="Ask something..." />
+    <button onclick="sendMessage()">Send</button>
+    <button id="micBtn" class="mic">🎤</button>
+  </div>
+
+</div>
+
+ 
+
+  
+  <footer>
+    <p>© 2025 Maulik | Made with precision in VS Code</p>
+  </footer>
+
+
+<script>
+  let BOT_KNOWLEDGE = [];
+
+  // Load chatbot replies from JSON file
+  fetch("json/botData.json")
+    .then(res => res.json())
+    .then(data => {
+      BOT_KNOWLEDGE = data.bot_knowledge;
+    });
+
+  // Toggle Chatbox
+  document.getElementById("chatIcon").addEventListener("click", toggleChat);
+  document.getElementById("closeChat").addEventListener("click", toggleChat);
+
+  function toggleChat() {
+    const box = document.getElementById("chatbotBox");
+    box.classList.toggle("show");
+  }
+
+  // Send Message
+  function sendMessage() {
+    const input = document.getElementById("chatInput").value.trim();
+    if (!input) return;
+
+    addMessage(input, "user");
+    document.getElementById("chatInput").value = "";
+
+    showTypingAnimation();
+    setTimeout(() => replyFromBot(input.toLowerCase()), 700);
+  }
+
+  // Add Message
+  function addMessage(text, type) {
+    const box = document.getElementById("chatbotMessages");
+    const div = document.createElement("div");
+    div.className = type;
+    div.innerText = text;
+    box.appendChild(div);
+    box.scrollTop = box.scrollHeight;
+  }
+
+  // Typing Animation
+  function showTypingAnimation() {
+    document.getElementById("typingIndicator").classList.remove("hidden");
+  }
+  function hideTyping() {
+    document.getElementById("typingIndicator").classList.add("hidden");
+  }
+
+  // Chatbot Response Engine
+  function replyFromBot(question) {
+    let reply = "Sorry, I didn’t understand that. Try asking about TaskSetu features, credits, or safety.";
+
+    for (let item of BOT_KNOWLEDGE) {
+      for (let key of item.keywords) {
+        if (question.includes(key)) {
+          reply = item.reply;
+          hideTyping();
+          return addMessage(reply, "bot");
+        }
+      }
+    }
+
+    hideTyping();
+    addMessage(reply, "bot");
+  }
+
+  // Voice Recognition Support
+  const SpeechRecognition = window.SpeechRecognition || window.webkitSpeechRecognition;
+
+  if (SpeechRecognition) {
+    const recognition = new SpeechRecognition();
+    recognition.lang = "en-US";
+
+    document.getElementById("micBtn").addEventListener("click", () => {
+      recognition.start();
+    });
+
+    recognition.onresult = (event) => {
+      let voiceText = event.results[0][0].transcript;
+      document.getElementById("chatInput").value = voiceText;
+      sendMessage();
+    };
+  }
+/* -------------------------------------
+   Voice Commands (Multiple Variations)
+--------------------------------------*/
+const SpeechRecognition2 = window.SpeechRecognition || window.webkitSpeechRecognition;
+
+if (SpeechRecognition2) {
+  const micRecognition = new SpeechRecognition2();
+  micRecognition.lang = "en-US";
+
+  document.getElementById("micIcon").addEventListener("click", () => {
+    micRecognition.start();
+  });
+
+  micRecognition.onresult = (event) => {
+    let command = event.results[0][0].transcript.toLowerCase().trim();
+    console.log("Voice Command:", command);
+
+    // ---- Command Variations List ---- //
+    const commands = {
+      "browse.html": [
+        "open tasks",
+        "browse tasks",
+        "show tasks",
+        "go to tasks",
+        "task list",
+        "find tasks"
+      ],
+
+      "wallet.html": [
+        "open wallet",
+        "show wallet",
+        "go to wallet",
+        "my wallet"
+      ],
+
+      "profile.html": [
+        "open profile",
+        "show profile",
+        "profile page",
+        "go to profile"
+      ],
+
+      "index.html": [
+        "open home",
+        "go home",
+        "home page",
+        "back to home"
+      ],
+
+      "task.html": [
+        "open my tasks",
+        "my tasks",
+        "show my tasks",
+        "go to my tasks",
+        "task page",
+        "task dashboard"
+      ],
+      "login.html": [
+  "logout",
+  "log out",
+  "sign out",
+  "log me out",
+  "logout now"
+]
+
+    };
+
+    // ---- Command Matching Engine ---- //
+    let found = false;
+
+    for (let page in commands) {
+      for (let phrase of commands[page]) {
+        if (command.includes(phrase)) {
+          window.location.href = page;
+          found = true;
+          break;
+        }
+      }
+      if (found) break;
+    }
+
+    // If nothing matched
+    if (!found) {
+      alert("Voice command not recognized. Try saying: 'open tasks', 'open wallet', 'open profile', or 'open my tasks'.");
+    }
+  };
+}
+
+
+</script>
+
+
+<script src="js/script.js"></script>
+
+
+</body>
+</html>

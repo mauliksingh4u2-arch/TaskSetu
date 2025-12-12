@@ -1,0 +1,126 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Post a Task - TaskSetu</title>
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css" />
+  <link rel="stylesheet" href="css/style.css"/>
+  <link rel="stylesheet" href="css/post.css"/>
+  
+</head>
+<body>
+  <header>
+    <h1>Post a New Job</h1>
+    <p>Create a cash job or skill exchange opportunity</p>
+  </header>
+
+  <main>
+    <h2><i class="fa-solid fa-circle-plus"></i> Job Details</h2>
+
+    <div class="job-type">
+      <div class="type-card active" id="cashJob">
+        <i class="fa-solid fa-dollar-sign"></i>
+        <h3>Cash Job</h3>
+        <p>Pay with money</p>
+      </div>
+      <div class="type-card" id="creditJob">
+        <i class="fa-regular fa-clock"></i>
+        <h3>Credit Exchange</h3>
+        <p>Pay with time credits</p>
+      </div>
+    </div>
+
+    <form>
+      <div class="form-group">
+        <label>Job Title *</label>
+        <input type="text" placeholder="e.g., Need help fixing sink" />
+      </div>
+
+      <div class="form-group">
+        <label>Urgency Level *</label>
+        <select>
+          <option>Low - Flexible</option>
+          <option selected>Medium - Standard</option>
+          <option>High - Urgent</option>
+        </select>
+      </div>
+
+      <div class="form-group">
+        <label>Location *</label>
+        <input type="text" placeholder="e.g., Downtown, Seattle, WA" />
+      </div>
+
+      <div class="form-group">
+        <label>Category *</label>
+        <select>
+          <option>Select category</option>
+          <option>Cleaning</option>
+          <option>Repair</option>
+          <option>Shopping</option>
+          <option>Tutoring</option>
+          <option>Pet Care</option>
+        </select>
+      </div>
+
+      <div class="form-group" id="paymentField">
+        <label>Payment Amount ($) *</label>
+        <input type="number" placeholder="e.g., 150.00" />
+      </div>
+
+      <div class="form-group">
+        <label>Estimated Hours *</label>
+        <input type="text" placeholder="e.g., 2.5" />
+      </div>
+
+      <div class="form-group">
+        <label>Deadline (Optional)</label>
+        <input type="date" />
+      </div>
+
+      <div class="form-group" id="creditsField" style="display:none;">
+        <label>Time Credits Offered *</label>
+        <input type="number" placeholder="e.g., 3" />
+        <small>1 credit = 1 hour of work</small>
+      </div>
+
+      <div class="form-group" style="grid-column: 1 / span 2;">
+        <label>Job Description *</label>
+        <textarea placeholder="Describe what you need done in detail..."></textarea>
+      </div>
+
+      <div class="buttons">
+        <button type="button" class="cancel-btn">Cancel</button>
+        <button type="submit" class="post-btn">Post Task</button>
+      </div>
+    </form>
+  </main>
+
+  <footer>
+    <a href="main.html" class="back-btn">← Back</a>
+    <p>© 2025 Maulik | Made with precision in VS Code</p>
+  </footer>
+
+  <script>
+    // Toggle between Cash Job and Credit Exchange
+    const cashBtn = document.getElementById("cashJob");
+    const creditBtn = document.getElementById("creditJob");
+    const paymentField = document.getElementById("paymentField");
+    const creditsField = document.getElementById("creditsField");
+
+    cashBtn.addEventListener("click", () => {
+      cashBtn.classList.add("active");
+      creditBtn.classList.remove("active");
+      paymentField.style.display = "block";
+      creditsField.style.display = "none";
+    });
+
+    creditBtn.addEventListener("click", () => {
+      creditBtn.classList.add("active");
+      cashBtn.classList.remove("active");
+      paymentField.style.display = "none";
+      creditsField.style.display = "block";
+    });
+  </script>
+</body>
+</html>

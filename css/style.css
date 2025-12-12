@@ -1,0 +1,403 @@
+/* Basic body & header */
+body {
+  font-family: 'Segoe UI', Arial, sans-serif;
+  margin: 0;
+  background: linear-gradient(120deg, #e3f2fd, #f3e5f5);
+  color: #333;
+  line-height: 1.6;
+  overflow-x: hidden;
+}
+
+    /* Dashboard Card Styles */
+    .dashboard {
+      display: flex;
+      gap: 20px;
+      flex-wrap: wrap;
+      justify-content: center;
+      margin: 40px auto;
+      max-width: 1000px;
+    }
+
+    .card {
+      background: white;
+      border-radius: 12px;
+      box-shadow: 0 2px 8px rgba(0, 0, 0, 0.1);
+      padding: 20px 30px;
+      width: 220px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      position: relative;
+      transition: transform 0.2s ease;
+    }
+
+    .card:hover {
+      transform: translateY(-5px);
+    }
+
+    .card h3 {
+      margin: 0;
+      font-size: 18px;
+      color: #555;
+      font-weight: 500;
+    }
+
+    .card .icon {
+      width: 45px;
+      height: 45px;
+      border-radius: 12px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      position: absolute;
+      top: 15px;
+      right: 20px;
+      font-size: 22px;
+    }
+
+    .card p {
+      font-size: 40px;
+      margin: 40px 0 0;
+      font-weight: bold;
+    }
+
+    /* Custom colors for each card */
+    .total-jobs .icon {
+      background: #dce8ff;
+      color: #2a73ff;
+    }
+
+    .credit-jobs .icon {
+      background: #f2e6ff;
+      color: #a356ff;
+    }
+
+    .cash-jobs .icon {
+      background: #dff8f0;
+      color: #18b981;
+    }
+ /* Back Button */
+    .back-btn {
+      display: inline-block;
+      margin: 20px;
+      padding: 10px 18px;
+      background-color: #0077e6;   /* Same blue shade as header */
+      color: white;
+      text-decoration: none;
+      font-size: 16px;
+      font-weight: 600;
+      border-radius: 8px;
+      transition: 0.3s ease;
+    }
+
+    .back-btn:hover {
+      background-color: #005bb5;   /* Darker hover */
+    }
+    .completed .icon {
+      background: #ffe6d8;
+      color: #ff7a2f;
+    }
+
+header {
+  text-align: center;
+  background: #0078d7;
+  color: white;
+  padding: 40px 0;
+  border-bottom-left-radius: 20px;
+  border-bottom-right-radius: 20px;
+  animation: slideDown 1.2s ease;
+}
+
+/* Sections animation on scroll */
+section {
+  background: white;
+  max-width: 850px;
+  margin: 40px auto;
+  padding: 25px 40px;
+  border-radius: 15px;
+  box-shadow: 0 5px 10px rgba(0,0,0,0.1);
+  opacity: 0;
+  transform: translateY(30px);
+  transition: all 0.8s ease;
+}
+
+section.visible {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+/* Profile picture animations */
+.profile {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: center;
+  gap: 30px;
+}
+
+.about {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: center;
+  gap: 30px;
+}
+
+.content {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: center;
+  gap: 30px;
+}
+
+.task-card {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  background: var(--card-bg, #fff);
+  border-radius: 12px;
+  padding: 14px 18px;
+  box-shadow: 0 2px 8px rgba(0,0,0,0.1);
+  margin-bottom: 12px;
+  transition: opacity 0.5s ease, transform 0.5s ease;
+}
+
+.task-card.fade-out {
+  opacity: 0;
+  transform: translateX(50px);
+}
+
+
+
+.profile-pic {
+  width: 150px;
+  height: 150px;
+  border-radius: 50%;
+  padding: 4px;
+  background: linear-gradient(135deg, #0078d7, #b388ff, #00e5ff);
+  animation: floatPic 4s ease-in-out infinite, glowPulse 3s ease-in-out infinite;
+  transition: transform 0.4s ease, box-shadow 0.4s ease;
+}
+
+.profile-pic img {
+  width: 100%;
+  height: 100%;
+  border-radius: 50%;
+  display: block;
+}
+
+/* On hover: bounce & rotate slightly */
+.profile-pic:hover {
+  transform: scale(1.1) rotate(5deg);
+  box-shadow: 0 0 35px rgba(0, 120, 215, 0.8);
+}
+
+/* Intro & button */
+.intro {
+  max-width: 500px;
+}
+
+.intro_about {
+  max-width: 500px;
+}
+
+.intro button {
+  margin-top: 10px;
+  background-color: #0078d7;
+  color: white;
+  border: none;
+  padding: 10px 20px;
+  border-radius: 8px;
+  font-size: 16px;
+  cursor: pointer;
+  position: relative;
+  overflow: hidden;
+  transition: 0.3s;
+}
+
+.intro button::after {
+  content: "";
+  position: absolute;
+  top: 0;
+  left: -100%;
+  width: 100%;
+  height: 100%;
+  background: rgba(255,255,255,0.4);
+  transition: left 0.4s;
+}
+
+.intro button:hover::after {
+  left: 100%;
+}
+
+.intro button:hover {
+  background-color: #005fa3;
+  transform: scale(1.05);
+  box-shadow: 0 0 15px #0078d7;
+}
+
+/* Headings & lists */
+h2 {
+  color: #0078d7;
+  margin-bottom: 10px;
+}
+
+ul {
+  list-style: none;
+  padding: 0;
+}
+
+ul li {
+  background: #f0f8ff;
+  margin: 8px 0;
+  padding: 10px;
+  border-radius: 8px;
+  transition: transform 0.3s ease;
+}
+
+ul li:hover {
+  transform: scale(1.03);
+  background: #76b8f1;
+  box-shadow: 0 0 10px #000000;
+}
+
+
+/* Social links */
+.social .links {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 15px;
+  margin-top: 10px;
+}
+
+.social .links a {
+  text-decoration: none;
+  background: #0078d7;
+  color: white;
+  padding: 10px 20px;
+  border-radius: 8px;
+  transition: 0.4s ease;
+  transform: scale(1);
+}
+
+.social .links a:hover {
+  background: #005fa3;
+  transform: scale(1.1) rotate(3deg);
+  box-shadow: 0 4px 15px rgba(0,0,0,0.2);
+}
+
+/* Feedback form */
+.feedback form {
+  display: flex;
+  flex-direction: column;
+}
+
+.feedback input,
+.feedback textarea {
+  padding: 10px;
+  border: 1px solid #ccc;
+  border-radius: 8px;
+  font-size: 14px;
+  transition: 0.3s;
+}
+
+.feedback input:focus,
+.feedback textarea:focus {
+  border-color: #0078d7;
+  box-shadow: 0 0 5px rgba(0,120,215,0.4);
+}
+
+.feedback button {
+  margin-top: 15px;
+  padding: 10px;
+  border: none;
+  background: #0078d7;
+  color: white;
+  border-radius: 8px;
+  cursor: pointer;
+  transition: 0.4s;
+}
+
+.feedback button:hover {
+  background: #005fa3;
+  transform: scale(1.05);
+}
+
+#responseMsg {
+  color: green;
+  font-weight: bold;
+  margin-top: 10px;
+}
+
+/* Footer animation */
+footer {
+  text-align: center;
+  padding: 20px;
+  background: #0078d7;
+  color: white;
+  border-top-left-radius: 20px;
+  border-top-right-radius: 20px;
+  animation: slideUp 1.5s ease;
+}
+
+/* Floating text for Say Hello */
+/* Floating text with background */
+.floating-text {
+  position: absolute;
+  font-size: 20px;
+  font-weight: bold;
+  color: white;
+  background-color: rgba(0, 120, 215, 0.9); /* blue background */
+  padding: 5px 10px;
+  border-radius: 8px;
+  animation: floatUp 1.5s ease forwards;
+  pointer-events: none;
+  z-index: 1000;
+  text-align: center;
+}
+
+/* Confetti with random colors and slight background */
+.confetti {
+  position: absolute;
+  width: 10px;
+  height: 10px;
+  border-radius: 50%;
+  opacity: 1;
+  animation: confettiAnim 1.5s ease forwards;
+  pointer-events: none;
+  z-index: 999;
+  background-color: var(--confetti-color, #ffeb3b); /* fallback color */
+}
+
+
+/* Keyframes */
+@keyframes floatPic {
+  0%,100% { transform: translateY(0); }
+  50% { transform: translateY(-10px); }
+}
+
+@keyframes glowPulse {
+  0%,100% { box-shadow: 0 0 15px rgba(0,120,215,0.4); }
+  50% { box-shadow: 0 0 25px rgba(0,120,215,0.8); }
+}
+
+@keyframes slideDown {
+  from { opacity: 0; transform: translateY(-50px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+@keyframes slideUp {
+  from { opacity: 0; transform: translateY(50px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+@keyframes floatUp {
+  0% { opacity: 1; transform: translateY(0); }
+  100% { opacity: 0; transform: translateY(-100px) scale(1.3); }
+}
+
+@keyframes confettiAnim {
+  0% { opacity: 1; transform: translate(0,0) rotate(0deg); }
+  100% { opacity: 0; }
+}

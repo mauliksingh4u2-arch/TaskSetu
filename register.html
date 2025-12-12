@@ -1,0 +1,92 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>TaskSetu — Register</title>
+    <link rel="stylesheet" href="./css/register.css">
+</head>
+<body>
+
+<div class="container">
+    <div class="card">
+        <h1 class="title">TaskSetu</h1>
+        <p class="subtitle">Create Your Account 🤝</p>
+
+        <form onsubmit="handleRegister(event)">
+
+            <!-- USER ID -->
+            <div class="input-group">
+                <input type="text" id="userid" required placeholder="Create User ID">
+            </div>
+
+            <!-- FULL NAME -->
+            <div class="input-group">
+                <input type="text" id="name" required placeholder="Full Name">
+            </div>
+
+            <!-- EMAIL -->
+            <div class="input-group">
+                <input type="email" id="email" required placeholder="Email">
+            </div>
+
+            <!-- PHONE -->
+            <div class="input-group">
+                <input type="number" id="phone" required placeholder="Phone Number">
+            </div>
+
+            <!-- PASSWORD -->
+            <div class="input-group">
+                <input type="password" id="password" required placeholder="Password">
+            </div>
+
+            <!-- DISABILITY -->
+            <div class="input-group">
+                <select id="disability">
+                    <option value="" selected>No Disability</option>
+                    <option value="blindness">Blindness / Low Vision</option>
+                    <option value="reading">Cannot Read / Write</option>
+                    <option value="hearing">Hearing Impairment</option>
+                    <option value="mobility">Mobility Disability</option>
+                </select>
+            </div>
+
+            <button class="btn" type="submit">Create Account</button>
+            <a href="login.html" class="btn-outline">Already have an account?</a>
+
+        </form>
+    </div>
+</div>
+
+<script>
+function handleRegister(e) {
+    e.preventDefault();
+
+    const STORAGE_KEY = "TaskSetu_users";
+    let users = JSON.parse(localStorage.getItem(STORAGE_KEY)) || [];
+
+    const newUser = {
+        userid: document.getElementById("userid").value.trim(),
+        name: document.getElementById("name").value.trim(),
+        email: document.getElementById("email").value.trim(),
+        phone: document.getElementById("phone").value.trim(),
+        password: document.getElementById("password").value.trim(),
+        disability: document.getElementById("disability").value
+    };
+
+    // Check if user ID already exists
+    if (users.some(u => u.userid === newUser.userid)) {
+        alert("❌ User ID already exists! Please choose another one.");
+        return;
+    }
+
+    // Save user
+    users.push(newUser);
+    localStorage.setItem(STORAGE_KEY, JSON.stringify(users));
+
+    alert("✅ Registration Successful!");
+    window.location.href = "login.html";
+}
+</script>
+
+</body>
+</html>
